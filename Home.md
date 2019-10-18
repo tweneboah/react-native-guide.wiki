@@ -7,3 +7,10 @@
 * Select blank and the provide the name of your app
 * This gives a platform for react and react-native
 * start the app ```npm start```
+
+## Connect to the android/ iphone device
+
+* Start your app 
+* Download expo client from playStore or iphone store
+* Scan the code with your phone camera and click on the notification you will get
+* That's all
