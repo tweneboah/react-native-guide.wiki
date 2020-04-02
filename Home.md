@@ -208,3 +208,15 @@ const styles = StyleSheet.create({
         />
       </View>
 ```
+
+# TouchableOpacity
+
+* We want to find a way to delete an item but when use onPress on our custom component it won't work so we will use TouchableOpacity
+
+* NOTE: View has a lot of functions on it
+* You can wrap TouchableOpacity with any component and it has a lot of built in functions like onPress ..... therefore we can use this to delete an item by listening to event on it
+* You can pass any custom function to it and it will trigger when a user presses it 
+
+
+# Overlay
+
