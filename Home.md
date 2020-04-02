@@ -182,3 +182,29 @@ const styles = StyleSheet.create({
 
 * By default it doesn't scroll so you need to wrap   the entire View with **ScrollView** or you can wrap with a certain View of Data to make it scrollable. You can pass a prop to make it horizontal or vertical
 
+# Working with state and Events
+
+## 1.TextInput
+
+* onChangeText => {(e)=> console.log(e)} This execute on every keystroke. e is the value
+
+## Button Events
+* onPress => {} For sending data
+
+
+# FlatList
+
+```js
+. Data = array of data
+2. renderItem = function that calls foreach item in your data and it should return a component
+3. The arguemnt pass to the function contains a lot of functions and properties and we can our actual data as .item 
+4 Even the .item is an object too 
+*/}
+      <View>
+        <FlatList
+          keyExtractor={(item, index) => item.id}
+          data={courseGoals}
+          renderItem={(itemData) => <GoalItem title={itemData.item.value} />}
+        />
+      </View>
+```
