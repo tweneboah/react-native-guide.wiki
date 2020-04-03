@@ -122,3 +122,25 @@ props.navigation.push("MealDetails")
 ```js
  props.navigation.push({ routeName: "MealDetails" });
 ```
+
+## Redirecting user to the previous page after saving a document
+
+```js
+<Button title="Go back" onPress={() => props.navigation.goBack()} />
+```
+
+## Rendering Grid
+
+* You can also render Grid using FlatList
+
+## Passing Params from one Screen to another
+
+```js
+props.navigation.navigate({
+            routeName: "CategoryMeals",
+            params: { categoryId: itemData.item.id }
+          })
+```
+
+## Extracting the params Id from the component it gets rendered
+
