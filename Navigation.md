@@ -112,5 +112,13 @@ const styles = StyleSheet.create({
 });
 
 ```
+### Moving to another screen using push/navigate
 
-
+#### Using push
+```js
+props.navigation.push("MealDetails")
+```
+#### Using navigate
+```js
+ props.navigation.push({ routeName: "MealDetails" });
+```
