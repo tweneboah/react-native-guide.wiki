@@ -152,3 +152,56 @@ props.navigation.navigate({
 ```js
 const selectedCategory = CATEGORIES.find((cat) => cat.id === catId);
 ```
+
+## Ho to put the title of the data found into the header of the navigation
+
+```js
+import React from "react";
+import { View, Text, StyleSheet, Button } from "react-native";
+import { CATEGORIES } from "../data/dummy-data";
+
+const CategoryMealsScreen = (props) => {
+  //Extracting the params id
+  const catId = props.navigation.getParam("categoryId");
+  const selectedCategory = CATEGORIES.find((cat) => cat.id === catId);
+  console.log(catId);
+  return (
+    <View style={styles.screen}>
+      <Text>CategoryMeals Screen</Text>
+      <Text>{selectedCategory.title}</Text>
+      <Button
+        title="Go To MealDetails"
+        onPress={() => {
+          props.navigation.navigate({ routeName: "MealDetails" });
+        }}
+      />
+      <Button title="Go back" onPress={() => props.navigation.goBack()} />
+    </View>
+  );
+};
+
+CategoryMealsScreen.navigationOptions = (navigationData) => {
+  //The arguement has a lot of functions. console.log(navigationData);
+  const catId = navigationData.navigation.getParam("categoryId");
+  const selectedData = CATEGORIES.find((cat) => cat.id === catId);
+
+  return {
+    headerTitle: selectedData.title,
+    headerStyle: {
+      backgroundColor: "red"
+    }
+  };
+};
+
+export default CategoryMealsScreen;
+
+const styles = StyleSheet.create({
+  screen: {
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center"
+  }
+});
+
+
+```
