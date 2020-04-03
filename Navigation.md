@@ -144,3 +144,11 @@ props.navigation.navigate({
 
 ## Extracting the params Id from the component it gets rendered
 
+* Go to the Component it's get rendered
+```js
+ const catId = props.navigation.getParam("categoryId");
+```
+* The you can use this ID to find the specific data like this
+```js
+const selectedCategory = CATEGORIES.find((cat) => cat.id === catId);
+```
