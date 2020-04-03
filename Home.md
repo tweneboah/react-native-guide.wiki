@@ -220,3 +220,73 @@ const styles = StyleSheet.create({
 
 # Overlay
 
+# TextInput
+* Our aim is we want to allow users to enter only 2 numbers, not decimal and other text
+
+* This accept a couple of props
+
+
+           ** blurOnSubmit**  //After submitting we make the text blur and closes the keyboard but this does not work on ios
+            **autoCapitalize="none"**
+            **autoCorrect={false}**
+            **keyboardType="number-pad"**
+            **maxLength={2}** //Specify the amount of numbers it can contain
+            **onChangeText={numberInputHandler}** //This functions fires on every number typed so that we can check if the text typed is a number or text
+            **value={enteredValue}**
+
+## Function to validate user input to accept only numbers without any symbols
+
+```js
+  const [enteredValue, setEnteredValue] = useState("");
+
+  const numberInputHandler = (inputText) => {
+    setEnteredValue(inputText.replace(/[^0-9]/g, ""));
+  };
+```
+
+# How close keyboard on ios because it doesn't support blurOnSubmit
+
+i. Wrap your entire few with TouchableWithoutFeedback 
+ii. Register onPress event on it and when it pressed we want to dismiss the keyboard and luckly react native have that function for use called **Keyboard**
+
+```js
+ onPress={() => {
+        Keyboard.dismiss();
+      }}
+```
+
+```js
+<TouchableWithoutFeedback
+      onPress={() => {
+        Keyboard.dismiss();
+      }}>
+      <View style={styles.screen}>
+        <Text style={styles.title}>Start a New Game!</Text>
+        <Card style={styles.inputContainer}>
+          <Text>Select a Number</Text>
+          <Input
+            style={styles.input}
+            blurOnSubmit
+            autoCapitalize="none"
+            autoCorrect={false}
+            keyboardType="number-pad"
+            maxLength={2}
+            onChangeText={numberInputHandler}
+            value={enteredValue}
+          />
+          <View style={styles.buttonContainer}>
+            <View style={styles.button}>
+              <Button title="Reset" onPress={() => {}} color={Colors.accent} />
+            </View>
+            <View style={styles.button}>
+              <Button
+                title="Confirm"
+                onPress={() => {}}
+                color={Colors.primary}
+              />
+            </View>
+          </View>
+        </Card>
+      </View>
+    </TouchableWithoutFeedback>
+```
