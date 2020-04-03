@@ -1,8 +1,14 @@
 # Installation
+### This is for react-navigation 4
 ```js 
 yarn add react-navigation
 ```
 2. Run this as well
+
+3. install this also
+```js
+react-navigation-stack
+```
 
 ```js
 expo install react-native-gesture-handler react-native-reanimated react-native-screens react-native-safe-area-context @react-native-community/masked-view
@@ -30,7 +36,81 @@ export default createAppContainer(MealsNavigator);
 
 ```
 
+## Using the Navigation
+* Return it in the App.js
 
+```js
+import React, { useState } from "react";
+import { StyleSheet, Text, View } from "react-native";
+import * as Font from "expo-font";
+import { AppLoading } from "expo";
+import MealsNavigator from "./navigation/MealsNavigator";
 
+const fetchFonts = () => {
+  Font.loadAsync({
+    "open-sans": require("./assets/fonts/OpenSans-Regular.ttf"),
+    "open-sans-bold": require("./assets/fonts/OpenSans-Bold.ttf")
+  });
+};
+
+export default function App() {
+  const [fontLoaded, setfontLoaded] = useState(false);
+
+  if (!fontLoaded) {
+    return (
+      <AppLoading
+        startAsync={fetchFonts}
+        onFinish={() => setfontLoaded(true)}
+      />
+    );
+  }
+  return <MealsNavigator />;
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: "#fff",
+    alignItems: "center",
+    justifyContent: "center"
+  }
+});
+
+```
+# NOTE:
+* Any component renders by our Navigator or define in the createStackNavigator has important props
+
+## Moving to Another Screen
+
+```js
+import React from "react";
+import { View, Text, StyleSheet, Button } from "react-native";
+
+const CategoriesScreen = (props) => {
+  console.log(props);
+  return (
+    <View style={styles.screen}>
+      <Text>Category Screen</Text>
+      <Button
+        title="Go To Meals"
+        onPress={() => {
+          props.navigation.navigate({ routeName: "CategoryMeals" });
+        }}
+      />
+    </View>
+  );
+};
+
+export default CategoriesScreen;
+
+const styles = StyleSheet.create({
+  screen: {
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center"
+  }
+});
+
+```
 
 
