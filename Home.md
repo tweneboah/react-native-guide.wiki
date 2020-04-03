@@ -469,3 +469,46 @@ export default StartGameScreen;
         [{ text: 'Okay', style: 'destructive', onPress: resetInputHandler }]
       );
 ```
+
+# Adding Custom  Fonts
+
+1. In your assets folder create a folder called fonts
+2. Download your preferred fonts and paste it there
+3. Go to your App.js and instruct Expo and React native to load these files
+4. Import as ```js import * as Font from 'expo-font'```
+5. Create a function for this 
+```js
+const fetchFonts = () => {
+  return Font.loadAsync({
+    'open-sans': require('./assets/fonts/OpenSans-Regular.ttf'),
+    'open-sans-bold': require('./assets/fonts/OpenSans-Bold.ttf')
+  });
+};
+```
+
+6. Import a component from expo to load the font
+
+
+## Adding Local image
+
+```js
+<Image
+          source={require('../assets/success.png')}
+          style={styles.image}
+          resizeMode="cover"
+        />
+```
+
+## Load image from an external site
+
+```js
+<Image
+          // source={require('../assets/success.png')}
+          source={{
+            uri:
+              'https://cdn.pixabay.com/photo/2016/05/05/23/52/mountain-summit-1375015_960_720.jpg'
+          }}
+          style={styles.image}
+          resizeMode="cover"
+        />
+``` 
