@@ -205,3 +205,91 @@ const styles = StyleSheet.create({
 
 
 ```
+
+## Default Navigation Options and Config
+
+* This helps us from the repetition of certain things like setting header colors, dynamic header title
+
+* When setting up navigations we have two options
+
+### 1. Direct mapping
+ ```js
+const MealsNavigator = createStackNavigator({
+  Category: CategoriesScreen,
+  MealDetails: MealDetailsScreen,
+});
+```
+### 2. Using Object
+ ```js
+const MealsNavigator = createStackNavigator({
+  CategoryMeals: {
+    screen: CategoryMealsScreen,
+  },
+});
+```
+
+* One advantage of using the object is you can pass default settings to it as background color.... like so
+```js
+const MealsNavigator = createStackNavigator({
+  CategoryMeals: {
+    // This option applies to this screen
+    navigationOptions: {
+      headerStyle: {
+        backgroundColor: Platform.OS === "android" ? "red" : "green",
+        headerTitle: 'Meals
+      },
+
+    },
+  },
+});
+```
+
+## Complete code for navigation options
+```js
+import { createStackNavigator } from "react-navigation-stack";
+import { createAppContainer } from "react-navigation";
+import { Platform } from "react-native";
+//createStackNavigator: //This holds all the navigation configuration
+
+import CategoriesScreen from "../screens/CategoriesScreen";
+import CategoryMealsScreen from "../screens/CategoryMealsScreen";
+import MealDetailsScreen from "../screens/MealDetailsScreen";
+
+const MealsNavigator = createStackNavigator(
+  {
+    Category: {
+      screen: CategoriesScreen,
+      //Any Configuration you pass here override the one you defined in it's component eg: color
+      navigationOptions: {
+        headerTitle: "Meals Categories-V1",
+        headerStyle: {
+          backgroundColor: Platform.OS === "android" ? "green" : "black",
+        },
+      },
+    },
+    CategoryMeals: {
+      screen: CategoryMealsScreen,
+      // This option applies to to this screen
+      navigationOptions: {
+        headerStyle: {
+          backgroundColor: Platform.OS === "android" ? "yellow" : "green",
+        },
+      },
+    },
+    MealDetails: MealDetailsScreen,
+  },
+  //This options applies to all component which don't have defined background color....
+  {
+    initialRouteName: "", //The initial route you want to render
+    mode: "modal", //How to screen slide
+    defaultNavigationOptions: {
+      headerStyle: {
+        backgroundColor: Platform.OS === "android" ? "pink" : "blue",
+      },
+    },
+  }
+);
+
+export default createAppContainer(MealsNavigator);
+
+```
