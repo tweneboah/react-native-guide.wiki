@@ -450,3 +450,65 @@ const styles = StyleSheet.create({
 export default MealDetailScreen;
 
 ```
+
+# Creating NavigationTabs
+
+```js
+import { createStackNavigator } from "react-navigation-stack";
+import { createAppContainer } from "react-navigation";
+import { Platform } from "react-native";
+//createStackNavigator: //This holds all the navigation configuration
+import { createBottomTabNavigator } from "react-navigation-tabs"; //tabs
+
+import CategoriesScreen from "../screens/CategoriesScreen";
+import CategoryMealsScreen from "../screens/CategoryMealsScreen";
+import MealDetailsScreen from "../screens/MealDetailsScreen";
+import FavouriteScreen from "../screens/FavouriteScreen";
+
+const MealsNavigator = createStackNavigator(
+  {
+    Category: {
+      screen: CategoriesScreen,
+      //Any Configuration you pass here override the one you defined in it's component eg: color
+      navigationOptions: {
+        headerTitle: "Meals Categories",
+        headerStyle: {
+          backgroundColor: Platform.OS === "os" ? "green" : "green",
+        },
+      },
+    },
+    CategoryMeals: {
+      screen: CategoryMealsScreen,
+      // This option applies to to this screen
+      navigationOptions: {
+        headerStyle: {
+          backgroundColor: Platform.OS === "android" ? "yellow" : "green",
+        },
+      },
+    },
+    MealDetail: MealDetailsScreen,
+  },
+  //This options applies to all component which don't have defined background color....
+  {
+    initialRouteName: "", //The initial route you want to render
+    mode: "card", //How to screen slide
+    defaultNavigationOptions: {
+      headerStyle: {
+        backgroundColor: Platform.OS === "android" ? "pink" : "blue",
+      },
+    },
+  }
+);
+
+//CREATING
+const MealsFavTabNavigator = createBottomTabNavigator({
+  //you can use a screen or a stack navigator as well
+  Meals: MealsNavigator,
+  Favourites: FavouriteScreen,
+});
+
+//USAGE
+//export the root navigator
+export default createAppContainer(MealsFavTabNavigator);
+
+```
