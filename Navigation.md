@@ -512,3 +512,90 @@ const MealsFavTabNavigator = createBottomTabNavigator({
 export default createAppContainer(MealsFavTabNavigator);
 
 ```
+
+# Tabs with Icons
+
+```js
+import React from "react";
+import { createStackNavigator } from "react-navigation-stack";
+import { createAppContainer } from "react-navigation";
+import { Platform } from "react-native";
+//createStackNavigator: //This holds all the navigation configuration
+import { createBottomTabNavigator } from "react-navigation-tabs"; //tabs
+import { Ionicons } from "@expo/vector-icons";
+import CategoriesScreen from "../screens/CategoriesScreen";
+import CategoryMealsScreen from "../screens/CategoryMealsScreen";
+import MealDetailsScreen from "../screens/MealDetailsScreen";
+import FavouriteScreen from "../screens/FavouriteScreen";
+
+const MealsNavigator = createStackNavigator(
+  {
+    Category: {
+      screen: CategoriesScreen,
+      //Any Configuration you pass here override the one you defined in it's component eg: color
+      navigationOptions: {
+        headerTitle: "Meals Categories",
+        headerStyle: {
+          backgroundColor: Platform.OS === "os" ? "green" : "green",
+        },
+      },
+    },
+    CategoryMeals: {
+      screen: CategoryMealsScreen,
+      // This option applies to to this screen
+      navigationOptions: {
+        headerStyle: {
+          backgroundColor: Platform.OS === "android" ? "yellow" : "green",
+        },
+      },
+    },
+    MealDetail: MealDetailsScreen,
+  },
+  //This options applies to all component which don't have defined background color....
+  {
+    initialRouteName: "", //The initial route you want to render
+    mode: "card", //How to screen slide
+    defaultNavigationOptions: {
+      headerStyle: {
+        backgroundColor: Platform.OS === "android" ? "pink" : "blue",
+      },
+    },
+  }
+);
+
+const MealsFavTabNavigator = createBottomTabNavigator(
+  {
+    //you can use a screen or a stack navigator as well
+    Meals: {
+      screen: MealsNavigator,
+      navigationOptions: {
+        tabBarIcon: (tabInfo) => (
+          <Ionicons name="ios-restaurant" size={30} color="white" />
+        ),
+      },
+    },
+    Favourites: {
+      screen: FavouriteScreen,
+
+      screen: MealsNavigator,
+      navigationOptions: {
+        tabBarLabel: "My Favourites",
+        tabBarIcon: (tabInfo) => (
+          <Ionicons name="ios-star" size={30} color="red" />
+        ),
+      },
+    },
+  },
+  {
+    tabBarOptions: {
+      activeTintColor: "red", //This is the color when tabed
+      activeBackgroundColor: "green",
+      activeTintColor: "pink",
+    },
+  }
+);
+
+//export the root navigator
+export default createAppContainer(MealsFavTabNavigator);
+
+```
